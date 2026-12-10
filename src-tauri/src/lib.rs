@@ -29,7 +29,7 @@ impl Drop for DownloadLockGuard {
 }
 
 #[tauri::command]
-fn abrir_blackboard(app: AppHandle) -> Result<(), String> {
+async fn abrir_blackboard(app: AppHandle) -> Result<(), String> {
     if let Some(ventana) = app.get_webview_window("bb_login") {
         let _ = ventana.set_focus();
         return Ok(());
